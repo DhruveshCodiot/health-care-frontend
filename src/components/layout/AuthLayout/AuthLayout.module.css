@@ -1,0 +1,259 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 100vh;
+}
+
+.brandPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-10);
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(13, 148, 136, 0.55), transparent 45%),
+    linear-gradient(150deg, #1d4ed8 0%, #2563eb 45%, #0f766e 100%);
+}
+
+.brandPanel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, transparent, #000 40%, transparent);
+  pointer-events: none;
+}
+
+.brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand img {
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+.brand div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand strong {
+  font-size: var(--text-lg);
+}
+
+.brand span {
+  font-size: var(--text-sm);
+  opacity: 0.8;
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.highlights li {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.highlights strong {
+  font-size: var(--text-md);
+}
+
+.highlights p {
+  font-size: var(--text-sm);
+  opacity: 0.82;
+}
+
+.highlightIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.pulse {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.14);
+  font-size: var(--text-sm);
+}
+
+.formPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-6) var(--space-6);
+  background: var(--color-surface);
+}
+
+.formInner {
+  width: 100%;
+  max-width: 440px;
+  margin: auto 0;
+}
+
+.mobileBrand {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  font-size: var(--text-lg);
+}
+
+.mobileBrand img {
+  border-radius: 9px;
+}
+
+.legal {
+  margin-top: var(--space-8);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Studio design ---------- */
+.studio {
+  background: var(--color-background);
+}
+
+.studio .brandPanel {
+  margin: var(--space-3);
+  border-radius: var(--radius-xl);
+  background: #0b0b0f;
+}
+
+.studio .brandPanel::after {
+  /* Scrim so the copy stays legible over the brightest stipple. */
+  background-image: linear-gradient(
+    180deg,
+    rgba(11, 11, 15, 0.35) 0%,
+    transparent 30%,
+    transparent 60%,
+    rgba(11, 11, 15, 0.55) 100%
+  );
+  background-size: auto;
+  mask-image: none;
+  z-index: 0;
+}
+
+.brandPanel > .stipple {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Let the pointer reach the gradient underneath the (non-interactive) copy. */
+.studio .brandPanel > :not(.stipple) {
+  pointer-events: none;
+}
+
+.studio .hero h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: var(--weight-display);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+}
+
+.studio .highlightIcon,
+.studio .pulse {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.studio .formPanel {
+  background: var(--color-background);
+}
+
+/* ---------- Glass design ---------- */
+/* Deep night-blue under the aurora, warmed by the brand colour in the corner. */
+.glass .brandPanel {
+  background:
+    radial-gradient(
+      90% 70% at 100% 100%,
+      color-mix(in srgb, var(--color-primary) 35%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(165deg, #070914 0%, #0d1230 100%);
+}
+
+.glass,
+.glass .formPanel {
+  background: transparent;
+}
+
+/* ---------- Framed form (Studio / Glass): GlowFrame owns the card surface ---------- */
+.formFrame {
+  width: 100%;
+  max-width: 460px;
+  margin: auto 0;
+}
+
+.studio .formInner {
+  max-width: none;
+  margin: 0;
+  padding: var(--space-8);
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    display: none;
+  }
+
+  .mobileBrand {
+    display: flex;
+  }
+}
+
+@media (max-width: 576px) {
+  .studio .formInner {
+    padding: var(--space-5);
+  }
+
+  .formPanel {
+    padding: var(--space-8) var(--space-4) var(--space-4);
+  }
+}

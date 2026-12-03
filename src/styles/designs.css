@@ -1,0 +1,251 @@
+/*
+ * Design languages. `classic` uses the defaults in variables.css unchanged.
+ * `studio` is a warmer, editorial look: paper background, serif display type, pill buttons,
+ * softer and deeper cards, an ink "active" pill in navigation, and stipple-gradient heroes
+ * (src/components/effects/StippleGradient).
+ *
+ * Surfaces stay #ffffff (light) and #161615 (dark) so the brand-colour contrast checks in
+ * config/theme.config.js (THEME_SURFACES) and the validated chart palette still hold.
+ */
+:root[data-design='studio'] {
+  --font-family: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --weight-display: 500;
+  --tracking-display: -0.015em;
+
+  --color-background: #f5f3ee;
+  --color-surface: #ffffff;
+  --color-surface-muted: #faf8f4;
+  --color-surface-hover: #f1eee7;
+  --color-sidebar: #f5f3ee;
+  --color-overlay: rgba(28, 27, 24, 0.42);
+
+  --color-text: #1c1b18;
+  --color-text-secondary: #46433c;
+  --color-text-muted: #6f6b62;
+  --color-text-disabled: #a29d91;
+
+  --color-border: #e9e5dc;
+  --color-border-strong: #d7d1c4;
+  --color-neutral-soft: #f1eee7;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-button: 999px;
+  --radius-control: 12px;
+  --radius-nav: 999px;
+  --radius-card: 20px;
+
+  --shadow-xs: 0 1px 2px rgba(28, 27, 24, 0.05);
+  --shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.04), 0 6px 18px rgba(28, 27, 24, 0.04);
+  --shadow-md: 0 2px 4px rgba(28, 27, 24, 0.04), 0 14px 32px rgba(28, 27, 24, 0.08);
+  --shadow-lg: 0 24px 60px rgba(28, 27, 24, 0.16);
+
+  --card-border-color: rgba(28, 27, 24, 0.06);
+  --sidebar-border-color: transparent;
+  --header-border-color: transparent;
+  --header-background: color-mix(in srgb, var(--color-background) 82%, transparent);
+
+  /* Navigation: an ink pill marks where you are. */
+  --nav-active-bg: var(--color-text);
+  --nav-active-color: var(--color-background);
+  --nav-active-marker: transparent;
+
+  --chart-grid: #ece8df;
+}
+
+:root[data-design='studio'][data-theme='dark'] {
+  --color-background: #0d0c0b;
+  --color-surface: #161615;
+  --color-surface-muted: #1a1918;
+  --color-surface-hover: #22211f;
+  --color-sidebar: #0d0c0b;
+  --color-overlay: rgba(0, 0, 0, 0.7);
+  --color-option-bg: #1a1918;
+
+  --color-text: #f4f1ea;
+  --color-text-secondary: #d6d2c9;
+  --color-text-muted: #a39f96;
+  --color-text-disabled: #6b6861;
+
+  --color-border: #262522;
+  --color-border-strong: #383632;
+  --color-neutral-soft: rgba(168, 166, 161, 0.12);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.45), 0 16px 36px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+
+  --card-border-color: rgba(255, 255, 255, 0.05);
+
+  --chart-grid: #262522;
+}
+
+/*
+ * `glass` - frosted, translucent panels floating over a slow colour mesh
+ * (components/effects/BackgroundMesh). Panels sit on an already-blurred backdrop, so plain
+ * translucency reads as frosted glass; real backdrop blur is reserved for the chrome and
+ * overlays (header, sidebar, menus, dialogs, toasts) that float over sharp content.
+ */
+:root[data-design='glass'] {
+  --font-family:
+    'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-family);
+  --weight-display: 700;
+  --tracking-display: -0.02em;
+
+  --color-background: #eef0fb;
+  --color-surface: rgba(255, 255, 255, 0.6);
+  --color-surface-muted: rgba(255, 255, 255, 0.42);
+  --color-surface-hover: rgba(255, 255, 255, 0.7);
+  --color-surface-overlay: rgba(255, 255, 255, 0.84);
+  --color-sidebar: rgba(255, 255, 255, 0.5);
+  --color-overlay: rgba(15, 23, 42, 0.38);
+
+  --color-text: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+  --color-text-disabled: #94a3b8;
+
+  --color-border: rgba(15, 23, 42, 0.1);
+  --color-border-strong: rgba(15, 23, 42, 0.18);
+  --color-neutral-soft: rgba(255, 255, 255, 0.55);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-button: 12px;
+  --radius-control: 12px;
+  --radius-nav: 12px;
+  --radius-card: 20px;
+
+  --shadow-xs: 0 1px 2px rgba(31, 38, 135, 0.06);
+  --shadow-sm: 0 8px 32px rgba(31, 38, 135, 0.1);
+  --shadow-md: 0 12px 40px rgba(31, 38, 135, 0.16);
+  --shadow-lg: 0 24px 64px rgba(31, 38, 135, 0.22);
+
+  --surface-backdrop: blur(18px) saturate(160%);
+  --card-border-color: rgba(255, 255, 255, 0.55);
+  --sidebar-border-color: rgba(255, 255, 255, 0.5);
+  --header-border-color: rgba(255, 255, 255, 0.5);
+  /* Floating rounded glass rail, detached from the screen edges. */
+  --sidebar-inset: 12px;
+  --sidebar-radius: 24px;
+  --sidebar-frame-border: rgba(255, 255, 255, 0.55);
+  --sidebar-shadow: var(--shadow-sm);
+  /* Header floats too, as a rounded glass bar beside the rail. */
+  --header-inset: 12px;
+  --header-radius: 18px;
+  --header-frame-border: rgba(255, 255, 255, 0.55);
+  --header-shadow: var(--shadow-sm);
+  --header-background: rgba(255, 255, 255, 0.45);
+
+  --nav-active-bg: var(--color-primary);
+  --nav-active-color: var(--color-primary-contrast);
+  --nav-active-marker: transparent;
+  /* Sliding sidebar pill: glossy, slightly see-through brand glass with a soft glow. */
+  --nav-indicator-bg:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(255, 255, 255, 0) 52%
+    ),
+    color-mix(in srgb, var(--color-primary) 86%, transparent);
+  --nav-indicator-border: rgba(255, 255, 255, 0.45);
+  --nav-indicator-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 8px 22px -8px color-mix(in srgb, var(--color-primary) 70%, transparent);
+
+  /* Glass buttons: glossy filled buttons that glow in their own colour; frosted outlines. */
+  --button-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 255, 255, 0) 52%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  --button-inner-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  --button-glow-strength: 55%;
+  --button-backdrop: blur(14px) saturate(170%);
+  --button-glass-border: rgba(255, 255, 255, 0.55);
+  --button-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 14px -6px rgba(31, 38, 135, 0.25);
+  --button-outline-bg: rgba(255, 255, 255, 0.45);
+  --button-outline-hover-bg: rgba(255, 255, 255, 0.7);
+  --button-outline-border: rgba(255, 255, 255, 0.7);
+
+  --mesh-opacity: 0.55;
+  --chart-grid: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-design='glass'][data-theme='dark'] {
+  --color-background: #070a14;
+  --color-surface: rgba(15, 23, 42, 0.52);
+  --color-surface-muted: rgba(15, 23, 42, 0.36);
+  --color-surface-hover: rgba(255, 255, 255, 0.07);
+  --color-surface-overlay: rgba(15, 23, 42, 0.86);
+  --color-sidebar: rgba(15, 23, 42, 0.45);
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-option-bg: #111827;
+
+  --color-text: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-disabled: #64748b;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-neutral-soft: rgba(255, 255, 255, 0.08);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+
+  --nav-indicator-border: rgba(255, 255, 255, 0.16);
+  --nav-indicator-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 24px -8px color-mix(in srgb, var(--color-primary) 80%, transparent);
+
+  --card-border-color: rgba(255, 255, 255, 0.08);
+  --sidebar-border-color: rgba(255, 255, 255, 0.08);
+  --sidebar-frame-border: rgba(255, 255, 255, 0.08);
+  --header-border-color: rgba(255, 255, 255, 0.08);
+  --header-frame-border: rgba(255, 255, 255, 0.08);
+  --header-background: rgba(15, 23, 42, 0.45);
+
+  --button-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.05) 48%,
+    rgba(255, 255, 255, 0) 52%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  --button-inner-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  --button-glow-strength: 60%;
+  --button-glass-border: rgba(255, 255, 255, 0.1);
+  --button-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+  --button-outline-bg: rgba(255, 255, 255, 0.05);
+  --button-outline-hover-bg: rgba(255, 255, 255, 0.1);
+  --button-outline-border: rgba(255, 255, 255, 0.12);
+
+  --mesh-opacity: 0.4;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+}
+
+/* Tablet / phone: the sidebar is an off-canvas drawer, flush with the edge. */
+@media (max-width: 1023px) {
+  :root[data-design='glass'] {
+    --sidebar-inset: 0px;
+    --sidebar-radius: 0px;
+    --header-inset: 8px;
+    --header-radius: 14px;
+  }
+}

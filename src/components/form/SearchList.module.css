@@ -1,0 +1,132 @@
+/* Shared by the searchable selects / comboboxes (FormSearchSelect, CityCombobox,
+   PatientCombobox). The list itself is drawn by FloatingList, above the page. */
+.wrapper {
+  position: relative;
+}
+
+.picked {
+  flex-shrink: 0;
+  margin-inline-end: var(--space-3);
+  color: var(--color-success);
+}
+
+/* Opaque on purpose (also in the Glass design): text under a see-through list is unreadable. */
+.listbox {
+  /* `position` and the coordinates are set by FloatingList */
+  z-index: calc(var(--z-modal) + 5);
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  list-style: none;
+  background: var(--color-option-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control, var(--radius-md));
+  box-shadow:
+    var(--shadow-lg),
+    0 0 0 1px rgba(15, 23, 42, 0.03);
+  transform-origin: top center;
+  animation: listIn 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+.listboxUp {
+  transform-origin: bottom center;
+}
+
+.listbox::-webkit-scrollbar {
+  width: 8px;
+}
+
+.listbox::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+}
+
+@keyframes listIn {
+  from {
+    opacity: 0;
+    transform: scaleY(0.96);
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 36px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.option + .option {
+  margin-top: 1px;
+}
+
+.active {
+  background: var(--color-primary-soft);
+}
+
+.meta {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.empty {
+  padding: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* "358 more · type to narrow the list": stays at the foot of the list while it scrolls. */
+.more {
+  position: sticky;
+  bottom: calc(-1 * var(--space-1));
+  margin: var(--space-1) calc(-1 * var(--space-1)) calc(-1 * var(--space-1));
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-option-bg);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.chevron {
+  flex-shrink: 0;
+  margin-inline-end: var(--space-3);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: transform var(--transition-fast);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.current {
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary);
+}
+
+.check {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+/* Patient rows: avatar + two lines */
+.optionRich {
+  justify-content: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listbox {
+    animation: none;
+  }
+}

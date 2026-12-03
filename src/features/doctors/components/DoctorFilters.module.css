@@ -1,0 +1,60 @@
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.primary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.search {
+  flex: 1;
+  max-width: 480px;
+}
+
+.viewToggle {
+  display: inline-flex;
+  margin-inline-start: auto;
+  padding: 3px;
+  gap: 2px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.viewButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.viewButton:hover {
+  color: var(--color-text);
+}
+
+.viewActive {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.reset {
+  min-width: 0 !important;
+  align-self: flex-end;
+}
+
+@media (max-width: 768px) {
+  .search {
+    max-width: none;
+  }
+}

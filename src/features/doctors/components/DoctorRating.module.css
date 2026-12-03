@@ -1,0 +1,18 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.star {
+  color: var(--color-warning);
+  fill: currentColor;
+}
+
+.empty {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,196 @@
+.grid {
+  /* Time axes read left-to-right in every locale; offsets are physical percentages. */
+  direction: ltr;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.headRow {
+  min-height: 24px;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.today {
+  background: var(--color-primary-soft);
+}
+
+.dayHead,
+.hoursHead {
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hoursHead,
+.hours {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticks {
+  position: relative;
+  height: 18px;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.tick:first-child {
+  transform: none;
+}
+
+.tick:last-child {
+  transform: translateX(-100%);
+}
+
+.day {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: var(--weight-semibold);
+}
+
+.day abbr {
+  text-decoration: none;
+}
+
+.todayDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+.track {
+  position: relative;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-muted);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-border) 0,
+    var(--color-border) 1px,
+    transparent 1px,
+    transparent 12.5%
+  );
+  border: 1px solid var(--color-border);
+}
+
+.bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+.barLeave {
+  background: var(--color-neutral);
+}
+
+.barLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.off {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.hours {
+  font-weight: var(--weight-medium);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.dayCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.dayOff {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.dayName {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.dayDate {
+  font-weight: var(--weight-semibold);
+}
+
+.dayHours {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1280px) {
+  .days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .hours,
+  .hoursHead {
+    display: none;
+  }
+
+  .ticks .tick:nth-child(odd) {
+    display: none;
+  }
+
+  .days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

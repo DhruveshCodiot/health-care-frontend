@@ -1,0 +1,108 @@
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-weight: var(--weight-semibold);
+  overflow: visible;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.xs {
+  width: 24px;
+  height: 24px;
+  font-size: 0.625rem;
+}
+
+.sm {
+  width: 32px;
+  height: 32px;
+  font-size: var(--text-xs);
+}
+
+.md {
+  width: 40px;
+  height: 40px;
+  font-size: var(--text-sm);
+}
+
+.lg {
+  width: 56px;
+  height: 56px;
+  font-size: var(--text-lg);
+}
+
+.xl {
+  width: 88px;
+  height: 88px;
+  font-size: var(--text-2xl);
+}
+
+.blue {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.teal {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.amber {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.rose {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.violet {
+  background: var(--color-purple-soft);
+  color: var(--color-purple);
+}
+
+.sky {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.green {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.status {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: 28%;
+  height: 28%;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--color-surface);
+}
+
+.online {
+  background: var(--color-success);
+}
+
+.busy {
+  background: var(--color-danger);
+}
+
+.away {
+  background: var(--color-warning);
+}

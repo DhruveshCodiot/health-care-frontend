@@ -1,0 +1,127 @@
+.updated {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--page-gap);
+  align-items: start;
+}
+
+.item {
+  grid-column: span var(--span) / span var(--span);
+  min-width: 0;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: inherit;
+}
+
+.rows li:last-child .row {
+  border-bottom: none;
+}
+
+.rowLink {
+  margin-inline: calc(var(--space-2) * -1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.rowLink:hover {
+  background: var(--color-surface-hover);
+}
+
+.rowIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+}
+
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowSubtitle {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.rowMeta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.tone-primary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.tone-success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.tone-warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.tone-danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.tone-info {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.tone-neutral {
+  background: var(--color-neutral-soft);
+  color: var(--color-neutral);
+}
+
+.tone-purple {
+  background: var(--color-purple-soft);
+  color: var(--color-purple);
+}
+
+@media (max-width: 1280px) {
+  .item {
+    grid-column: span var(--span-tablet) / span var(--span-tablet);
+  }
+}
+
+@media (max-width: 767px) {
+  .item {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,152 @@
+.patientCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.patientLink {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.patientLink:hover,
+.patientLink:focus-visible {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.muted {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.news {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+}
+
+.trend-up {
+  color: var(--color-danger);
+}
+
+.trend-down {
+  color: var(--color-success);
+}
+
+.trend-same {
+  color: var(--color-text-muted);
+}
+
+.vital {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.vitalValue {
+  font-weight: var(--weight-medium);
+}
+
+.vitalUnit {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.abnormal .vitalValue {
+  color: var(--color-warning);
+  font-weight: var(--weight-semibold);
+}
+
+.critical .vitalValue {
+  color: var(--color-danger);
+  font-weight: var(--weight-bold);
+}
+
+.abnormal svg {
+  color: var(--color-warning);
+}
+
+.critical svg {
+  color: var(--color-danger);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--card-padding);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.labTitle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+
+.labValue {
+  color: var(--color-danger);
+  font-variant-numeric: tabular-nums;
+}
+
+.inlineLink {
+  color: inherit;
+  font-weight: var(--weight-medium);
+}
+
+.inlineLink:hover,
+.inlineLink:focus-visible {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.ackDone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-success);
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.chartTotal {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.chartTotal strong {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.donut {
+  display: flex;
+  justify-content: center;
+}

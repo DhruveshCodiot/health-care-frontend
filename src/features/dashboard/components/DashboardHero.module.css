@@ -1,0 +1,127 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(
+      70% 120% at 100% 100%,
+      color-mix(in srgb, var(--color-primary) 30%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(165deg, #070914 0%, #0d1230 100%);
+  color: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.hero > .backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+  min-height: 220px;
+  padding: var(--space-8);
+  /* The copy is not interactive: let the pointer stir the gradient underneath. */
+  pointer-events: none;
+  /* Scrim so the copy stays legible over the brightest part of the gradient. */
+  background: linear-gradient(
+    90deg,
+    rgba(11, 11, 15, 0.55) 0%,
+    rgba(11, 11, 15, 0.15) 55%,
+    transparent 100%
+  );
+}
+
+.date {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.greeting {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: var(--weight-display);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+}
+
+.lead {
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+  opacity: 0.85;
+}
+
+.highlights {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 112px;
+  text-align: start;
+}
+
+.tile,
+.glassTile {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+}
+
+.tile {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  background: rgba(11, 11, 15, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.label {
+  font-size: var(--text-xs);
+  opacity: 0.85;
+}
+
+.value {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-display);
+  line-height: 1.1;
+}
+
+@media (max-width: 768px) {
+  .content {
+    min-height: 0;
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .greeting {
+    font-size: 1.875rem;
+  }
+
+  .highlights {
+    width: 100%;
+  }
+
+  .highlights > li {
+    flex: 1;
+  }
+
+  .figure {
+    min-width: 0;
+  }
+}

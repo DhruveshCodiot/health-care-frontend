@@ -1,0 +1,59 @@
+.mesh {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  width: 48vmax;
+  height: 48vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: var(--mesh-opacity, 0.5);
+  will-change: transform;
+}
+
+.blob1 {
+  top: -16vmax;
+  left: -12vmax;
+  background: radial-gradient(circle, var(--color-primary), transparent 68%);
+}
+
+.blob2 {
+  top: -10vmax;
+  right: -16vmax;
+  background: radial-gradient(circle, #8b5cf6, transparent 68%);
+}
+
+.blob3 {
+  bottom: -20vmax;
+  left: 18vw;
+  background: radial-gradient(circle, #14b8a6, transparent 68%);
+}
+
+.blob4 {
+  right: -8vmax;
+  bottom: -14vmax;
+  width: 36vmax;
+  height: 36vmax;
+  background: radial-gradient(circle, #ec4899, transparent 68%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blob1 {
+    animation: drift 28s ease-in-out infinite alternate;
+  }
+
+  .blob3 {
+    animation: drift 34s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6vmax, 4vmax) scale(1.08);
+  }
+}

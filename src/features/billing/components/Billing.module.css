@@ -1,0 +1,308 @@
+/* ---------- Toolbar row above charts ---------- */
+.toolbarRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.toolbarMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Segmented control ---------- */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.segment {
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.segment:hover {
+  color: var(--color-text);
+}
+
+.segmentActive {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Overview layout ---------- */
+.chartsRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.chartSkeleton {
+  min-height: 320px;
+}
+
+.donutCenter {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .chartsRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Tables ---------- */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.link {
+  color: var(--color-primary);
+  font-weight: var(--weight-medium);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cellSub {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.amountDue {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: var(--weight-semibold);
+  color: var(--color-danger);
+}
+
+.overdueDate {
+  color: var(--color-danger);
+  font-weight: var(--weight-medium);
+}
+
+.tabsHeader {
+  padding: 0 var(--space-5);
+}
+
+.tabPanel {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.toolbarSelect {
+  min-width: 160px;
+}
+
+/* ---------- Filters ---------- */
+.filtersBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-end;
+}
+
+.filtersBar > * {
+  min-width: 160px;
+  flex: 0 1 190px;
+}
+
+.filtersBar > .filtersReset {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .filtersBar > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- Invoice form ---------- */
+.formSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lineItemsHeader,
+.lineItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px 128px 112px 36px;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.lineItemsHeader {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lineTotal {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 40px;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-medium);
+}
+
+.alignRight {
+  text-align: end;
+}
+
+.removeCell {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.arrayError {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
+
+.formFooter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (max-width: 768px) {
+  .lineItemsHeader {
+    display: none;
+  }
+
+  .lineItem {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .lineItem > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .formFooter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Totals ---------- */
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.totalsRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.totalsRow dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalsGrand {
+  padding-top: var(--space-2);
+  margin-top: var(--space-1);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+/* ---------- Payment modal ---------- */
+.invoiceSummary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+
+.invoiceSummary dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.invoiceSummary dd {
+  margin: 2px 0 0;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryWide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 576px) {
+  .invoiceSummary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

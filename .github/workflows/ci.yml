@@ -1,0 +1,61 @@
+# Install -> Lint -> Unit tests -> Build -> Deploy staging -> Smoke tests -> Approval -> Deploy production
+# Deploy steps are placeholders: wire them to your hosting provider (S3/CloudFront, Azure Static Web Apps, Netlify, ...).
+name: Frontend CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:run
+      - run: npm run build:staging
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-staging
+          path: dist
+
+  deploy-staging:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-staging
+          path: dist
+      - name: Deploy to staging
+        run: echo "Upload ./dist to the staging host here"
+      - name: Smoke test
+        run: echo "curl -fsS https://staging.example.com/ > /dev/null"
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production # configure required reviewers for the approval gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build:production
+      - name: Deploy to production
+        run: echo "Upload ./dist to the production host here"

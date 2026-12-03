@@ -1,0 +1,57 @@
+.topNav {
+  position: sticky;
+  top: calc(var(--header-height) + var(--header-inset));
+  z-index: calc(var(--z-sticky) - 1);
+  background: var(--header-background);
+  -webkit-backdrop-filter: var(--surface-backdrop);
+  backdrop-filter: var(--surface-backdrop);
+  border-bottom: 1px solid var(--header-border-color);
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: var(--content-max-width);
+  min-height: var(--topnav-height);
+  margin: 0 auto;
+  padding: var(--space-1) var(--content-padding-x);
+  flex-wrap: wrap;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-nav);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.link:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.active,
+.active:hover {
+  background: var(--nav-active-bg);
+  color: var(--nav-active-color);
+}
+
+.chevron {
+  transition: transform var(--transition-fast);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}

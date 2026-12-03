@@ -1,0 +1,279 @@
+/* Design tokens. Components must consume these variables instead of raw values. */
+:root {
+  /* Brand */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eff4ff;
+  --color-primary-contrast: #ffffff;
+  --color-accent: #0d9488;
+  --color-accent-soft: #e6f7f5;
+
+  /* Semantic */
+  --color-success: #16a34a;
+  --color-success-soft: #e9f8ef;
+  --color-warning: #d97706;
+  --color-warning-soft: #fef5e6;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fdecec;
+  /* Filled backgrounds that carry white text (buttons, count badges) */
+  --color-danger-solid: #dc2626;
+  --color-success-solid: #16a34a;
+  --color-info: #0284c7;
+  --color-info-soft: #e7f5fc;
+  --color-neutral: #64748b;
+  --color-neutral-soft: #f1f5f9;
+  --color-purple: #7c3aed;
+  --color-purple-soft: #f3edff;
+
+  /* Surfaces */
+  --color-background: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+  --color-sidebar: #ffffff;
+  --color-overlay: rgba(15, 23, 42, 0.45);
+
+  /* Text */
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-disabled: #94a3b8;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-focus: rgba(37, 99, 235, 0.35);
+
+  /* Chart palette - categorical, fixed order, validated for CVD separation (light surface).
+     Slot 3 (amber) is under 3:1 contrast: charts always show a legend / direct labels. */
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #f59e0b;
+  --chart-4: #e11d48;
+  --chart-5: #7c3aed;
+  --chart-6: #0284c7;
+  --chart-7: #16a34a;
+  --chart-grid: #e2e8f0;
+
+  /* Typography */
+  --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* Spacing (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+
+  /* Design hooks - components read these; [data-design] sets them (styles/designs.css).
+     The defaults below are the classic look. */
+  --font-display: var(--font-family);
+  --weight-display: var(--weight-bold);
+  --tracking-display: -0.02em;
+  --radius-button: var(--radius-sm);
+  --radius-control: var(--radius-sm);
+  --radius-nav: var(--radius-sm);
+  --radius-card: var(--radius-lg);
+  --card-border-color: var(--color-border);
+  --card-shadow: var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-md);
+  --sidebar-border-color: var(--color-border);
+  --header-border-color: var(--color-border);
+  --header-background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  --nav-active-bg: var(--color-primary-soft);
+  --nav-active-color: var(--color-primary);
+  --nav-active-marker: var(--color-primary);
+  --nav-indicator-bg: var(--nav-active-bg);
+  --nav-indicator-border: transparent;
+  --nav-indicator-shadow: none;
+  --color-surface-overlay: var(--color-surface);
+  /* Opaque background for native <select> option lists (controls may be translucent). */
+  --color-option-bg: #ffffff;
+  --surface-backdrop: none;
+  /* Buttons (classic: flat fills, solid outline buttons) */
+  --button-sheen: linear-gradient(transparent, transparent);
+  --button-glow-strength: 0%;
+  --button-backdrop: none;
+  --button-glass-border: transparent;
+  --button-glass-shadow: none;
+  --button-outline-bg: var(--color-surface);
+  --button-outline-hover-bg: var(--color-surface-hover);
+  --button-outline-border: var(--color-border);
+
+  /* Floating sidebar rail (0 = flush with the screen edge) */
+  --sidebar-inset: 0px;
+  --sidebar-radius: 0px;
+  --sidebar-frame-border: transparent;
+  --sidebar-shadow: none;
+  --header-inset: 0px;
+  --header-radius: 0px;
+  --header-frame-border: transparent;
+  --header-shadow: none;
+
+  /* Layout */
+  --sidebar-width: 264px;
+  --sidebar-collapsed-width: 76px;
+  --header-height: 68px;
+  --topnav-height: 52px;
+  --content-max-width: none;
+
+  /* Density (comfortable defaults - see [data-density] overrides below) */
+  --control-height-sm: 32px;
+  --control-height: 38px;
+  --control-height-lg: 46px;
+  --input-height: 40px;
+  --nav-item-height: 40px;
+  --table-cell-py: var(--space-3);
+  --table-cell-px: var(--space-4);
+  --card-padding: var(--space-5);
+  --page-gap: var(--space-5);
+  --content-padding-y: var(--space-5);
+  --content-padding-x: var(--space-6);
+
+  /* Breakpoints (reference only; custom properties cannot be used in media queries)
+     sm 576px, md 768px, lg 1024px, xl 1280px */
+
+  /* Z-index */
+  --z-dropdown: 30;
+  --z-sticky: 40;
+  --z-sidebar: 50;
+  --z-overlay: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  /* Neutral charcoal dark theme. --color-primary* are also set at runtime from the chosen
+     brand colour (see src/app/theme.js); these are the fallbacks. */
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-primary-soft: rgba(59, 130, 246, 0.14);
+  --color-accent: #2dd4bf;
+  --color-accent-soft: rgba(45, 212, 191, 0.14);
+
+  /* Semantic colours lifted for legibility on dark surfaces */
+  --color-success: #4ade80;
+  --color-success-soft: rgba(74, 222, 128, 0.12);
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgba(251, 191, 36, 0.12);
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.12);
+  --color-danger-solid: #dc2626;
+  --color-success-solid: #15803d;
+  --color-info: #38bdf8;
+  --color-info-soft: rgba(56, 189, 248, 0.12);
+  --color-neutral: #a8a6a1;
+  --color-neutral-soft: rgba(168, 166, 161, 0.14);
+  --color-purple: #a78bfa;
+  --color-purple-soft: rgba(167, 139, 250, 0.14);
+
+  /* Surfaces */
+  --color-background: #0f0f0e;
+  --color-surface: #161615;
+  --color-surface-muted: #1b1b1a;
+  --color-surface-hover: #222220;
+  --color-sidebar: #131312;
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --color-option-bg: #1b1b1a;
+
+  /* Text */
+  --color-text: #f2f1ee;
+  --color-text-secondary: #d4d2cd;
+  --color-text-muted: #a19f99;
+  --color-text-disabled: #6d6b66;
+
+  /* Borders */
+  --color-border: #2a2927;
+  --color-border-strong: #3b3a37;
+
+  /* Dark chart steps - validated as a set against --color-surface (#161615) */
+  --chart-1: #3b82f6;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #e11d48;
+  --chart-5: #8b5cf6;
+  --chart-6: #0284c7;
+  --chart-7: #16a34a;
+  --chart-grid: #2a2927;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+/* ---------- Density ---------- */
+:root[data-density='compact'] {
+  --control-height-sm: 28px;
+  --control-height: 32px;
+  --control-height-lg: 40px;
+  --input-height: 34px;
+  --nav-item-height: 34px;
+  --table-cell-py: 6px;
+  --table-cell-px: var(--space-3);
+  --card-padding: var(--space-4);
+  --page-gap: var(--space-4);
+  --content-padding-y: var(--space-4);
+  --content-padding-x: var(--space-5);
+  --header-height: 58px;
+}
+
+:root[data-density='spacious'] {
+  --control-height-sm: 36px;
+  --control-height: 44px;
+  --control-height-lg: 52px;
+  --input-height: 46px;
+  --nav-item-height: 46px;
+  --table-cell-py: var(--space-4);
+  --table-cell-px: var(--space-5);
+  --card-padding: var(--space-6);
+  --page-gap: var(--space-6);
+  --content-padding-y: var(--space-6);
+  --content-padding-x: var(--space-8);
+  --header-height: 76px;
+}
+
+/* ---------- Container ---------- */
+:root[data-container='boxed'] {
+  --content-max-width: 1280px;
+}

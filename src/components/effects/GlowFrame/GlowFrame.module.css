@@ -1,0 +1,18 @@
+/* Doubled class: must beat the vendored `.border-glow-card` rules regardless of load order. */
+.frame.frame {
+  min-width: 0;
+  border-color: var(--card-border-color);
+  -webkit-backdrop-filter: var(--surface-backdrop);
+  backdrop-filter: var(--surface-backdrop);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Let framed content size itself; BorderGlow's inner wrapper scrolls by default. */
+.frame.frame > :global(.border-glow-inner) {
+  min-width: 0;
+  overflow: visible;
+}
+
+.frame.frame.card {
+  box-shadow: var(--card-shadow);
+}

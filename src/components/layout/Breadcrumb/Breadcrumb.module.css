@@ -1,0 +1,37 @@
+.breadcrumb ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.breadcrumb a {
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+.home {
+  display: inline-flex;
+}
+
+.separator {
+  color: var(--color-text-disabled);
+}
+
+.current {
+  padding: 2px 4px;
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}

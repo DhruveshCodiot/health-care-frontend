@@ -1,0 +1,34 @@
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.personText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.personName {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.personName:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.personMeta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appointments {
+  white-space: nowrap;
+}

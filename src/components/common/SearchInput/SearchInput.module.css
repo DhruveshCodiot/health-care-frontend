@@ -1,0 +1,15 @@
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clear {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+}
+
+.clear:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
